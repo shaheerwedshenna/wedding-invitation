@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shaheer &amp; Henna | Wedding Invitation</title>
+<meta property="og:title" content="Muhammed Shaheer weds Fathima Henna">
+<meta property="og:description" content="Tuesday, 26 January 2027 · 11AM - 2PM · Chaliyar Auditorium, Edavannapara">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f4f1ea; --ink:#4b4a30; --soft:#6f6e52; --blue:#a9c1d6; --blued:#7f9bb5; --sage:#8a9468; --beige:#e2d6bd; --beiged:#c4b48f; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(ellipse at 50% 0, #fbf9f4, var(--bg) 60%); color: var(--ink);
+         font-family: 'Cormorant Garamond', serif; font-size: 19px; line-height: 1.5; overflow-x: hidden; }
+  body.locked { overflow: hidden; height: 100vh; }
+  body.locked #main * { animation-play-state: paused !important; }
+  .it { font-style: italic; }
+
+  /* ---------- arch artwork ---------- */
+  .hero { position: relative; width: min(100%, 480px); aspect-ratio: 527/800; margin: 0 auto; container-type: inline-size; }
+  .art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .stem, .rib { fill: none; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: dr 3.2s ease .3s forwards; }
+  .stem { stroke: var(--sage); stroke-width: 1.4; }
+  .rib { stroke: var(--beiged); stroke-width: 4; opacity: .55; animation-delay: 1.2s; animation-duration: 3.6s; }
+  @keyframes dr { to { stroke-dashoffset: 0; } }
+  .bl { transform: scale(0); animation: bloom 1.1s cubic-bezier(.2,.9,.3,1.25) forwards; }
+  @keyframes bloom { to { transform: scale(1); } }
+  .sway { animation: sway 5s ease-in-out infinite alternate; }
+  @keyframes sway { from { transform: rotate(-2.2deg); } to { transform: rotate(2.2deg); } }
+
+  .txt { position: absolute; inset: 0; padding-top: 27.5%; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .txt > * { opacity: 0; transform: translateY(14px); animation: up 1.1s ease forwards; animation-delay: var(--d, 0s); }
+  @keyframes up { to { opacity: 1; transform: none; } }
+  .lead { font-style: italic; font-size: 3.5cqw; line-height: 1.4; color: var(--soft); }
+  .nm { font-weight: 500; font-size: 7.6cqw; line-height: 1.13; letter-spacing: .07em; text-transform: uppercase; }
+  .and { font-family: 'Pinyon Script', cursive; font-size: 9.5cqw; line-height: 1; margin: 3cqw 0 2.4cqw; }
+  .when { font-weight: 500; font-size: 5.6cqw; letter-spacing: .1em; margin-top: 4.5cqw; }
+  .where { font-size: 3.5cqw; letter-spacing: .12em; text-transform: uppercase; line-height: 1.55; margin-top: 2.2cqw; }
+  .rule { width: 1px; height: 4.5cqw; background: var(--ink); margin: 3.4cqw auto 0; }
+
+  /* ---------- opening page ---------- */
+  #gate { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; overflow: hidden;
+          background: radial-gradient(ellipse at 50% 30%, #fbf9f4, var(--bg) 70%); transition: opacity .9s ease, visibility 0s .9s; }
+  #gate.gone { opacity: 0; visibility: hidden; }
+  #gate .hero { width: min(94vw, 460px, calc(100svh * .64)); transition: transform 1.7s cubic-bezier(.55,0,.25,1), opacity 1.2s ease .35s; }
+  #gate.open .hero { transform: scale(2.4); opacity: 0; }
+  #gate .txt { padding-top: 30%; }
+  #gate .nm { font-size: 9cqw; }
+  #gate .stamp { margin-top: 5cqw; font-style: italic; font-size: 4cqw; color: var(--soft); }
+  #openBtn { margin-top: 5cqw; padding: .6em 2.2em; border: 1px solid var(--blued); background: rgba(169,193,214,.28); color: var(--ink);
+             font: 500 4.2cqw 'Cormorant Garamond', serif; letter-spacing: .14em; cursor: pointer; border-radius: 40px; transition: background .3s, transform .3s; }
+  #openBtn:hover, #openBtn:focus-visible { background: rgba(169,193,214,.6); transform: scale(1.05); outline: none; }
+  .burst { position: fixed; z-index: 60; width: 11px; height: 11px; border-radius: 50% 0 50% 50%; pointer-events: none; animation: burst 1.5s ease-out forwards; }
+  @keyframes burst { to { transform: translate(var(--x), var(--y)) rotate(360deg); opacity: 0; } }
+
+  /* ---------- page below the arch ---------- */
+  .page { width: min(100%, 480px); margin: 0 auto; padding: 22px 26px 60px; text-align: center; position: relative; z-index: 2; }
+  .fade { opacity: 0; transform: translateY(18px); animation: up 1s ease forwards; animation-delay: var(--d, 0s); }
+  .bismi { font-size: 16px; font-style: italic; color: var(--soft); padding-top: 4px; }
+  .dv { display: block; width: 260px; height: 44px; margin: 8px auto; overflow: visible; }
+  .fam { margin: 6px 0; }
+  .fam b { display: block; font-weight: 500; font-size: 28px; letter-spacing: .08em; text-transform: uppercase; line-height: 1.2; }
+  .fam span { font-size: 17px; color: var(--soft); }
+  .with { font-family: 'Pinyon Script', cursive; font-size: 38px; line-height: 1.6; }
+  .info { margin: 8px 0; font-size: 17px; letter-spacing: .08em; text-transform: uppercase; line-height: 1.7; }
+  .info b { display: block; font-size: 22px; font-weight: 500; letter-spacing: .12em; }
+  a.btn { display: inline-block; margin-top: 10px; padding: 9px 26px; border: 1px solid var(--blued); color: var(--ink); text-decoration: none;
+          font-size: 15px; letter-spacing: .18em; border-radius: 40px; transition: .3s; }
+  a.btn:hover, a.btn:focus-visible { background: var(--blue); outline: none; }
+  .script { font-family: 'Pinyon Script', cursive; font-size: 34px; line-height: 1.3; }
+  .count { display: flex; justify-content: center; gap: 10px; margin: 14px 0; }
+  .box { border: 1px solid var(--beiged); padding: 10px 6px; min-width: 70px; background: rgba(255,255,255,.5); border-radius: 36px 36px 6px 6px; }
+  .box b { display: block; font-weight: 500; font-size: 30px; line-height: 1.2; }
+  .box span { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--soft); }
+
+  #petals { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+  .pt { position: absolute; top: -20px; width: 9px; height: 9px; border-radius: 50% 0 50% 50%; opacity: .5; animation: fall linear infinite; }
+  @keyframes fall { to { transform: translate(40px, 110vh) rotate(540deg); } }
+
+  #music { position: fixed; right: 16px; bottom: 16px; z-index: 65; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--blued);
+           background: rgba(244,241,234,.94); cursor: pointer; display: none; place-items: center; box-shadow: 0 6px 16px rgba(75,74,48,.18); transition: transform .25s; }
+  #music.show { display: grid; }
+  #music:hover { transform: scale(1.08); }
+  #music svg { width: 22px; height: 22px; fill: none; stroke: var(--blued); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  #music .off { display: none; }
+  #music.muted .on { display: none; }
+  #music.muted .off { display: block; }
+  #music.playing::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid var(--blued); animation: ring 2.4s ease-out infinite; }
+  @keyframes ring { from { transform: scale(1); opacity: .6; } to { transform: scale(1.5); opacity: 0; } }
+
+  @media (prefers-reduced-motion: reduce) { .sway, #petals { animation: none; display: none; } }
+</style>
+</head>
+<body class="locked">
+
+<!-- artwork pieces, all drawn around (0,0) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="leaf" overflow="visible"><path d="M0 0C5-9 17-10 26 0C17 10 5 9 0 0Z" fill="var(--sage)" opacity=".85"/><path d="M0 0H23" stroke="#5f6b45" stroke-width=".6"/></symbol>
+  <symbol id="rose" overflow="visible"><g fill="#f6efe0" stroke="#bfae8a" stroke-width=".8">
+    <circle cy="-9" r="7"/><circle cx="9" cy="-3" r="7"/><circle cx="6" cy="8" r="7"/><circle cx="-6" cy="8" r="7"/><circle cx="-9" cy="-3" r="7"/><circle r="7" fill="#efe3c8"/></g>
+    <path d="M0-3C4-3 4 2 0 2C-3 2-3-1 0-1" fill="none" stroke="#bfae8a" stroke-width=".8"/></symbol>
+  <symbol id="fmn" overflow="visible"><g fill="#b7cde0" stroke="#7f9bb5" stroke-width=".5">
+    <circle cy="-5" r="3.6"/><circle cy="-5" r="3.6" transform="rotate(72)"/><circle cy="-5" r="3.6" transform="rotate(144)"/><circle cy="-5" r="3.6" transform="rotate(216)"/><circle cy="-5" r="3.6" transform="rotate(288)"/></g>
+    <circle r="1.7" fill="#f2d98a"/></symbol>
+  <symbol id="bow" overflow="visible"><g fill="currentColor" stroke="var(--bs)" stroke-width="1">
+    <path d="M-3 4C-14 40-6 80-20 125L-6 116L2 134C8 90 4 46 4 6Z"/><path d="M3 4C16 40 10 76 24 118L10 110L4 130C-2 90 0 46 -2 6Z" opacity=".85"/>
+    <path d="M0 0C-18-34-62-36-66-8C-68 14-30 16 0 0Z"/><path d="M0 0C18-34 62-36 66-8C68 14 30 16 0 0Z"/><rect x="-7" y="-7" width="14" height="14" rx="5"/></g>
+    <path d="M-5-2C-24-14-44-14-58-8M5-2C24-14 44-14 58-8" fill="none" stroke="#fff" opacity=".55"/></symbol>
+</defs></svg>
+
+<!-- opening page -->
+<div id="gate">
+  <div class="hero">
+    <svg class="art" viewBox="0 0 527 800" aria-hidden="true"></svg>
+    <div class="txt">
+      <p class="lead" style="--d:1.6s">you are invited to the<br>wedding of</p>
+      <h2 class="nm" style="--d:2s; margin-top:3cqw">Shaheer</h2>
+      <div class="and" style="--d:2.2s">and</div>
+      <h2 class="nm" style="--d:2.4s">Henna</h2>
+      <p class="stamp" style="--d:2.7s">26 · 01 · 2027</p>
+      <button id="openBtn" style="--d:3s">Open Invitation</button>
+    </div>
+  </div>
+</div>
+
+<div id="main">
+  <div id="petals"></div>
+  <div class="page" style="padding-bottom:0">
+    <p class="bismi fade" style="--d:.3s">In the name of Allah<br>the most gracious, the most merciful</p>
+  </div>
+
+  <div class="hero" id="hero2">
+    <svg class="art" viewBox="0 0 527 800" aria-hidden="true"></svg>
+    <div class="txt">
+      <p class="lead" style="--d:1.4s">you are invited to the<br>Nikah Ceremony<br>joining in marriage</p>
+      <h1 class="nm" style="--d:1.9s; margin-top:4cqw">Muhammed<br>Shaheer</h1>
+      <div class="and" style="--d:2.3s">and</div>
+      <h1 class="nm" style="--d:2.6s">Fathima<br>Henna</h1>
+      <p class="when" style="--d:3s">26.01.27 | 11:00 AM</p>
+      <p class="where" style="--d:3.3s">Chaliyar Auditorium<br>Koolimad Road<br>Edavannapara</p>
+    </div>
+  </div>
+
+  <div class="page">
+    <svg class="dv fade" style="--d:.2s" viewBox="0 0 260 44" data-dv aria-hidden="true"></svg>
+    <p class="fade it" style="--d:.3s">Together with their family</p>
+
+    <div class="fam fade" style="--d:.4s">
+      <b>Muhammed Shaheer</b>
+      <span>S/o. Mr. Muhammed Saleem &amp; Mrs. Shameema Banu<br>Baithul Basalami, Palayattu Nada, Vatakara</span>
+    </div>
+    <div class="with fade" style="--d:.5s">with</div>
+    <div class="fam fade" style="--d:.6s">
+      <b>Fathima Henna</b>
+      <span>D/o. Mr. Hashim Elamaram &amp; Mrs. Nujooba E.N.<br>Valappil House, Elamaram, Vazhakkad, Malappuram</span>
+    </div>
+
+    <p class="it fade" style="--d:.7s; margin-top:18px">invite you to celebrate their nikah ceremony</p>
+    <div class="info fade" style="--d:.8s">
+      Tuesday, 26 January 2027<br>11.00 AM - 2.00 PM
+      <b>Chaliyar Auditorium</b>
+      Koolimad Road, Edavannapara
+    </div>
+    <a class="btn fade" style="--d:.9s" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Chaliyar+Auditorium+Koolimad+Road+Edavannapara">VIEW LOCATION</a>
+
+    <div id="cdwrap">
+      <svg class="dv fade" style="--d:1s; margin-top:26px" viewBox="0 0 260 44" data-dv aria-hidden="true"></svg>
+      <p class="script fade" style="--d:1.1s">Counting down to the big day</p>
+      <div class="count fade" id="cd" style="--d:1.2s">
+        <div class="box"><b id="d">00</b><span>Days</span></div>
+        <div class="box"><b id="h">00</b><span>Hours</span></div>
+        <div class="box"><b id="m">00</b><span>Mins</span></div>
+        <div class="box"><b id="s">00</b><span>Secs</span></div>
+      </div>
+    </div>
+
+    <svg class="dv fade" style="--d:1.3s; margin-top:20px" viewBox="0 0 260 44" data-dv aria-hidden="true"></svg>
+    <p class="fade it" style="--d:1.4s">Sharing the happiness:<br>Hanan Hashim, Hamdan Hashim</p>
+  </div>
+</div>
+
+<button id="music" class="muted show" aria-label="Music on or off">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M4 9v6h4l5 4V5L8 9H4z"/>
+    <g class="on"><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></g>
+    <g class="off"><path d="M17 9l5 6M22 9l-5 6"/></g>
+  </svg>
+</button>
+
+<script>
+  const NS = "http://www.w3.org/2000/svg";
+  const mk = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+
+  /* grows the floral arch: stems draw, then flowers, leaves and bows bloom along it */
+  function build(svg, seedStart) {
+    let seed = seedStart; const r = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const A = "M85 770V330C85 170 170 80 263.5 80C357 80 442 170 442 330V770";
+    mk("path", { d: "M78 330C70 420 96 520 80 660C76 700 84 740 80 770", class: "rib", pathLength: 1 }, svg);
+    mk("path", { d: "M449 330C457 420 431 520 447 660C451 700 443 740 447 770", class: "rib", pathLength: 1 }, svg);
+    mk("path", { d: A, class: "stem", pathLength: 1 }, svg);
+    const P = mk("path", { d: A, fill: "none" }, svg), G = mk("path", { d: "M30 772C120 760 200 776 263 770S410 760 497 772", fill: "none" }, svg);
+    const L = P.getTotalLength(), GL = G.getTotalLength();
+    const put = (sym, x, y, rot, sc, delay) => {
+      const g = mk("g", { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(0)}) scale(${sc.toFixed(2)})` }, svg);
+      mk("use", { href: "#" + sym, class: "bl", style: `animation-delay:${delay.toFixed(2)}s` }, g);
+    };
+    for (let i = 0; i < 96; i++) {
+      const len = L * i / 95, p = P.getPointAtLength(len), dl = .6 + len / L * 2.4;
+      if (p.y > 560 && r() < .55) continue;
+      const ox = (r() - .5) * 34, oy = (r() - .5) * 34;
+      put("leaf", p.x + ox, p.y + oy, r() * 360, .8 + r() * .6, dl);
+      if (i % 3 === 0) put("fmn", p.x + (r() - .5) * 46, p.y + (r() - .5) * 46, r() * 90, .9 + r() * .7, dl + .15);
+      if (i % 7 === 3 && p.y < 470) put("rose", p.x + ox, p.y + oy, r() * 360, 1.2 + r() * .8, dl + .1);
+    }
+    for (let i = 0; i < 44; i++) {
+      const len = GL * i / 43, p = G.getPointAtLength(len), edge = p.x < 130 || p.x > 397, dl = 2.2 + r() * 1.6;
+      const oy = edge ? -r() * 70 : -r() * 8;
+      put("leaf", p.x, p.y + oy, -90 + (r() - .5) * 120, .7 + r() * .5, dl);
+      if (edge || i % 3 === 0) put("fmn", p.x + (r() - .5) * 20, p.y + oy - 6, r() * 90, .8 + r() * .7, dl + .2);
+    }
+    const bow = (x, y, sc, color, bs, delay) => {
+      const g = mk("g", { transform: `translate(${x} ${y}) scale(${sc})` }, svg);
+      const s = mk("g", { class: "sway", style: `animation-delay:${-delay}s` }, g);
+      mk("use", { href: "#bow", class: "bl", style: `color:${color};--bs:${bs};animation-delay:${delay + 1.6}s` }, s);
+    };
+    bow(263.5, 82, 1.3, "var(--beige)", "var(--beiged)", .4);
+    bow(85, 330, 1.05, "var(--blue)", "var(--blued)", .8);
+    bow(442, 330, 1.05, "var(--blue)", "var(--blued)", 1.1);
+  }
+  document.querySelectorAll(".art").forEach((s, i) => build(s, 11 + i * 5));
+
+  /* small divider: line, forget-me-nots and a little blue bow */
+  document.querySelectorAll("[data-dv]").forEach(s => {
+    mk("path", { d: "M10 22H105M155 22H250", stroke: "var(--beiged)", "stroke-width": 1, fill: "none" }, s);
+    [30, 60, 90, 170, 200, 230].forEach((x, i) => mk("use", { href: i % 2 ? "#leaf" : "#fmn", transform: `translate(${x} ${i % 2 ? 22 : 22}) scale(${i % 2 ? .7 : 1})` }, s));
+    mk("use", { href: "#bow", style: "color:var(--blue);--bs:var(--blued)", transform: "translate(130 17) scale(.28)" }, s);
+  });
+
+  /* countdown */
+  const target = new Date("2027-01-26T11:00:00+05:30").getTime();
+  const pad = n => String(n).padStart(2, "0");
+  function tick() {
+    const diff = target - Date.now();
+    if (diff <= 0) {
+      if (-diff < 6 * 36e5) document.getElementById("cd").innerHTML = '<p class="script" style="font-size:34px">Today is the day 🤍</p>';
+      else document.getElementById("cdwrap").style.display = "none";
+      return;
+    }
+    d.textContent = pad(Math.floor(diff / 864e5));
+    h.textContent = pad(Math.floor(diff % 864e5 / 36e5));
+    m.textContent = pad(Math.floor(diff % 36e5 / 6e4));
+    s.textContent = pad(Math.floor(diff % 6e4 / 1e3));
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* drifting petals */
+  const COLORS = ["#a9c1d6", "#e2d6bd", "#b4bc95"];
+  for (let i = 0; i < 16; i++) {
+    const p = document.createElement("i");
+    p.className = "pt";
+    p.style.left = Math.random() * 100 + "%";
+    p.style.background = COLORS[i % 3];
+    p.style.animationDuration = 9 + Math.random() * 10 + "s";
+    p.style.animationDelay = -Math.random() * 14 + "s";
+    document.getElementById("petals").appendChild(p);
+  }
+
+  /* background music: music.mp3 sits next to this page; starts on the first tap */
+  const bgm = new Audio("music.mp3");
+  bgm.loop = true; bgm.volume = 0.6; bgm.preload = "auto";
+  const mbtn = document.getElementById("music");
+  let wantPlay = false, userMuted = false;
+  const unlockEvents = ["click", "touchend", "keydown"];
+  function setMusic(on) {
+    if (on) {
+      const ok = () => { wantPlay = true; mbtn.classList.add("playing"); mbtn.classList.remove("muted"); unlockEvents.forEach(ev => document.removeEventListener(ev, unlock)); };
+      const p = bgm.play();
+      if (p && p.then) p.then(ok).catch(() => {}); else ok();
+    } else { wantPlay = false; bgm.pause(); mbtn.classList.remove("playing"); mbtn.classList.add("muted"); }
+  }
+  function unlock(e) { if (userMuted || (e.target.closest && e.target.closest("#music"))) return; setMusic(true); }
+  unlockEvents.forEach(ev => document.addEventListener(ev, unlock));
+  mbtn.onclick = () => { userMuted = wantPlay; setMusic(!wantPlay); };
+  bgm.addEventListener("error", () => mbtn.classList.remove("show"));
+  document.addEventListener("visibilitychange", () => { if (document.hidden) bgm.pause(); else if (wantPlay) bgm.play().catch(() => {}); });
+  setMusic(true);
+
+  /* opening: petals burst, the gate arch zooms past, the invitation arch grows */
+  const gate = document.getElementById("gate");
+  document.getElementById("openBtn").onclick = e => {
+    const r = e.target.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top;
+    for (let i = 0; i < 34; i++) {
+      const b = document.createElement("i");
+      b.className = "burst";
+      b.style.left = cx + "px"; b.style.top = cy + "px"; b.style.background = COLORS[i % 3];
+      b.style.setProperty("--x", (Math.random() - .5) * 420 + "px");
+      b.style.setProperty("--y", (Math.random() - .8) * 420 + "px");
+      document.body.appendChild(b);
+      setTimeout(() => b.remove(), 1600);
+    }
+    gate.classList.add("open");
+    if (!userMuted && !wantPlay) setMusic(true);
+    setTimeout(() => { document.body.classList.remove("locked"); window.scrollTo(0, 0); }, 800);
+    setTimeout(() => gate.classList.add("gone"), 1500);
+  };
+</script>
+</body>
+</html>
