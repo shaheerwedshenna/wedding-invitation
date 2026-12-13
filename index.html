@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shaheer &amp; Henna | Wedding Invitation</title>
 <meta property="og:title" content="Muhammed Shaheer weds Fathima Henna">
-<meta property="og:description" content="Wednesday, 27 January 2027 · 11AM - 2PM · Chaliyar Auditorium, Edavannapara">
+<meta property="og:description" content="Wednesday, 27 January 2027 · 11AM - 2PM · Shadhi Mahal Auditorium, Vatakara">
 <meta property="og:type" content="website">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
@@ -54,8 +54,16 @@
   .burst { position: fixed; z-index: 60; width: 11px; height: 11px; border-radius: 50% 0 50% 50%; pointer-events: none; animation: burst 1.5s ease-out forwards; }
   @keyframes burst { to { transform: translate(var(--x), var(--y)) rotate(360deg); opacity: 0; } }
 
-  /* ---------- page below the arch ---------- */
-  .page { width: min(100%, 480px); margin: 0 auto; padding: 22px 26px 60px; text-align: center; position: relative; z-index: 2; }
+  #main { position: relative; overflow: hidden; }
+  .swag { display: block; width: min(100%, 480px); margin: 0 auto; overflow: visible; position: relative; z-index: 2; }
+  .intro { position: relative; z-index: 2; container-type: inline-size; width: min(100%, 480px); margin: 0 auto; padding: 0 11%; }
+  .intro .txt { position: static; padding-top: 0; }
+  .intro .lead { font-size: 4.3cqw; } .intro .nm { font-size: 9.6cqw; } .intro .and { font-size: 12cqw; }
+  .intro .when { font-size: 6.2cqw; } .intro .where { font-size: 4cqw; }
+  .vine { position: absolute; top: 0; width: 56px; pointer-events: none; z-index: 0; overflow: visible; }
+  .vine.l { left: -8px; } .vine.r { right: -8px; transform: scaleX(-1); }
+  /* ---------- page below ---------- */
+  .page { width: min(100%, 480px); margin: 0 auto; padding: 22px 42px 60px; text-align: center; position: relative; z-index: 2; }
   .fade { opacity: 0; transform: translateY(18px); animation: up 1s ease forwards; animation-delay: var(--d, 0s); }
   .bismi { font-size: 16px; font-style: italic; color: var(--soft); padding-top: 4px; }
   .dv { display: block; width: 260px; height: 44px; margin: 8px auto; overflow: visible; }
@@ -126,19 +134,20 @@
 
 <div id="main">
   <div id="petals"></div>
+  <svg class="vine l" aria-hidden="true"></svg><svg class="vine r" aria-hidden="true"></svg>
   <div class="page" style="padding-bottom:0">
     <p class="bismi fade" style="--d:.3s">In the name of Allah<br>the most gracious, the most merciful</p>
   </div>
 
-  <div class="hero" id="hero2">
-    <svg class="art" viewBox="0 0 527 800" aria-hidden="true"></svg>
+  <svg class="swag" id="swag" viewBox="0 0 527 290" aria-hidden="true"></svg>
+  <div class="intro">
     <div class="txt">
       <p class="lead" style="--d:1.4s">you are invited to the<br>Nikah Ceremony<br>joining in marriage</p>
       <h1 class="nm" style="--d:1.9s; margin-top:4cqw">Muhammed<br>Shaheer</h1>
       <div class="and" style="--d:2.3s">and</div>
       <h1 class="nm" style="--d:2.6s">Fathima<br>Henna</h1>
       <p class="when" style="--d:3s">27.01.27 | 11:00 AM</p>
-      <p class="where" style="--d:3.3s">Chaliyar Auditorium<br>Koolimad Road<br>Edavannapara</p>
+      <p class="where" style="--d:3.3s">Shadhi Mahal Auditorium<br>Vatakara</p>
     </div>
   </div>
 
@@ -159,8 +168,8 @@
     <p class="it fade" style="--d:.7s; margin-top:18px">invite you to celebrate their nikah ceremony</p>
     <div class="info fade" style="--d:.8s">
       Wednesday, 27 January 2027<br>11.00 AM - 2.00 PM
-      <b>Chaliyar Auditorium</b>
-      Koolimad Road, Edavannapara
+      <b>Shadhi Mahal Auditorium</b>
+      Vatakara
     </div>
     <a class="btn fade" style="--d:.9s" target="_blank" rel="noopener" href="https://maps.app.goo.gl/wgkHHWh8Xek9K9Fg8">VIEW LOCATION</a>
 
@@ -228,7 +237,55 @@
     bow(85, 330, 1.05, "var(--blue)", "var(--blued)", .8);
     bow(442, 330, 1.05, "var(--blue)", "var(--blued)", 1.1);
   }
-  document.querySelectorAll(".art").forEach((s, i) => build(s, 11 + i * 5));
+  document.querySelectorAll("#gate .art").forEach((s, i) => build(s, 11));
+
+  /* second page: a floral swag across the top and vines down both edges (not the arch) */
+  const putU = (svg, sym, x, y, rot, sc, delay) => {
+    const g = mk("g", { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(0)}) scale(${sc.toFixed(2)})` }, svg);
+    mk("use", { href: "#" + sym, class: "bl", style: `animation-delay:${delay.toFixed(2)}s` }, g);
+  };
+  const bowU = (svg, x, y, sc, color, bs, delay) => {
+    const g = mk("g", { transform: `translate(${x} ${y}) scale(${sc})` }, svg);
+    const w = mk("g", { class: "sway", style: `animation-delay:${-delay}s` }, g);
+    mk("use", { href: "#bow", class: "bl", style: `color:${color};--bs:${bs};animation-delay:${delay}s` }, w);
+  };
+  function buildSwag(svg) {
+    let seed = 29; const r = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const D = "M20 40C130 160 397 160 507 40";
+    mk("path", { d: "M20 48C130 170 397 170 507 48", class: "rib", pathLength: 1 }, svg);
+    mk("path", { d: D, class: "stem", pathLength: 1 }, svg);
+    const P = mk("path", { d: D, fill: "none" }, svg), L = P.getTotalLength();
+    for (let i = 0; i < 80; i++) {
+      const len = L * i / 79, p = P.getPointAtLength(len), end = Math.min(len, L - len) / L, dl = .5 + len / L * 2.2;
+      if (end > .25 && r() < .45) continue;
+      const ox = (r() - .5) * 30, oy = (r() - .5) * 30;
+      putU(svg, "leaf", p.x + ox, p.y + oy, r() * 360, .8 + r() * .6, dl);
+      if (i % 3 === 0) putU(svg, "fmn", p.x + (r() - .5) * 40, p.y + (r() - .5) * 40, r() * 90, .9 + r() * .7, dl + .15);
+      if (end < .22 && i % 5 === 2) putU(svg, "rose", p.x + ox, p.y + oy, r() * 360, 1.2 + r() * .7, dl + .1);
+    }
+    bowU(svg, 263.5, 124, 1.15, "var(--beige)", "var(--beiged)", 1.6);
+    bowU(svg, 22, 44, .8, "var(--blue)", "var(--blued)", 1.3);
+    bowU(svg, 505, 44, .8, "var(--blue)", "var(--blued)", 1.5);
+  }
+  buildSwag(document.getElementById("swag"));
+
+  function buildVine(svg, H) {
+    svg.innerHTML = ""; svg.setAttribute("viewBox", `0 0 56 ${H}`); svg.setAttribute("height", H);
+    let seed = svg.classList.contains("l") ? 5 : 17; const r = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    let d = "M24 0"; for (let y = 0; y < H; y += 140) d += `C10 ${y + 45} 38 ${y + 95} 24 ${y + 140}`;
+    const P = mk("path", { d, class: "stem", pathLength: 1 }, svg), L = P.getTotalLength();
+    for (let len = 30, k = 0; len < L; len += 46, k++) {
+      const p = P.getPointAtLength(len), dl = .6 + len / L * 3;
+      putU(svg, "leaf", p.x + (r() - .5) * 10, p.y, r() * 360, .8 + r() * .5, dl);
+      if (k % 2 === 0) putU(svg, "fmn", p.x + (r() - .5) * 22, p.y + 8, r() * 90, .9 + r() * .6, dl + .1);
+      if (k % 9 === 4) putU(svg, "rose", p.x, p.y, r() * 360, 1.3, dl + .1);
+      if (k % 12 === 8) bowU(svg, p.x, p.y, .55, "var(--blue)", "var(--blued)", dl + .2);
+    }
+  }
+  const mainEl = document.getElementById("main");
+  const layoutVines = () => document.querySelectorAll(".vine").forEach(v => buildVine(v, mainEl.offsetHeight));
+  document.fonts.ready.then(layoutVines);
+  let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(layoutVines, 300); });
 
   /* small divider: line, forget-me-nots and a little blue bow */
   document.querySelectorAll("[data-dv]").forEach(s => {
