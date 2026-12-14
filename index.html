@@ -56,12 +56,15 @@
   .month { font-size: 15px; }
 
   .tag.fade + .caps { }
-  .date.hl { margin: 16px 0 4px; }
-  .hl .side { border-color: var(--gold); font-weight: 600; color: var(--dk); }
-  .hl .mid { position: relative; padding: 14px 26px 12px; }
+  /* highlighted wedding date: stacked, so it fits any phone width */
+  .date.hl { flex-direction: column; gap: 12px; margin: 18px 0 4px; }
+  .hl .side { flex: none; display: flex; align-items: center; justify-content: center; gap: 12px; border: 0; padding: 0;
+              font-size: clamp(13px, 3.9vw, 16px); font-weight: 600; letter-spacing: 3px; color: var(--dk); white-space: nowrap; }
+  .hl .side::before, .hl .side::after { content: ""; width: clamp(22px, 9vw, 40px); border-top: 1px solid var(--gold); }
+  .hl .mid { position: relative; padding: 16px 34px 14px; }
   .hl .mid::before { content: ""; position: absolute; inset: 0; z-index: -1; border: 1.5px solid var(--gold); border-radius: 70px 70px 10px 10px;
                      background: linear-gradient(180deg, rgba(185,154,85,.22), rgba(185,154,85,.06)); box-shadow: 0 0 22px rgba(185,154,85,.35); }
-  .hl .num { font-size: 88px; line-height: .95; margin: 2px 0; color: var(--dk); }
+  .hl .num { font-size: clamp(70px, 23vw, 92px); line-height: .95; margin: 2px 0; color: var(--dk); }
   .hl .month { font-size: 16px; letter-spacing: 4px; }
   a.btn.solid { background: var(--acc); color: #fff; }
   a.btn.solid:hover, a.btn.solid:focus-visible { background: var(--dk); }
@@ -157,10 +160,10 @@
 
   <!-- nikah ceremony -->
   <p class="tag fade" style="--d:3.4s">Nikah Ceremony</p>
-  <p class="caps fade" style="--d:3.6s; font-size:17px; margin-top:8px; color:var(--dk)">TUESDAY &middot; 26 JANUARY 2027</p>
+  <p class="caps fade" style="--d:3.6s; font-size:clamp(13px,4.3vw,17px); margin-top:8px; color:var(--dk)">TUESDAY &middot; 26 JANUARY 2027</p>
   <p class="caps fade" style="--d:3.7s; font-size:13px; margin-top:2px">11.00 AM - 2.00 PM</p>
-  <p class="caps fade" style="--d:3.8s; font-size:16px; margin-top:10px; color:var(--dk)">Chaliyar Auditorium</p>
-  <p class="caps fade" style="--d:3.9s; font-size:12px">Koolimad Road, Edavannapara</p>
+  <p class="caps fade" style="--d:3.8s; font-size:clamp(14px,4.2vw,16px); margin-top:10px; color:var(--dk)">Chaliyar Auditorium</p>
+  <p class="caps fade" style="--d:3.9s; font-size:clamp(10px,3vw,12px)">Koolimad Road, Edavannapara</p>
   <a class="btn fade" style="--d:4s" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Chaliyar+Auditorium+Koolimad+Road+Edavannapara">VIEW LOCATION</a>
 
   <div class="orn" style="--d:4.2s"></div>
@@ -173,7 +176,7 @@
     <div class="side">11.00 AM - 2.00 PM</div>
   </div>
   <p class="caps fade" style="--d:4.9s; margin-top:18px; font-size:12px">Venue:</p>
-  <p class="caps fade" style="--d:5s; font-size:18px; color:var(--dk)">Shadhi Mahal Auditorium</p>
+  <p class="caps fade" style="--d:5s; font-size:clamp(14px,4.5vw,18px); color:var(--dk)">Shadhi Mahal Auditorium</p>
   <p class="caps fade" style="--d:5.1s; font-size:12px">Vatakara</p>
   <a class="btn fade solid" style="--d:5.3s" target="_blank" rel="noopener" href="https://maps.app.goo.gl/wgkHHWh8Xek9K9Fg8">VIEW LOCATION</a>
 
