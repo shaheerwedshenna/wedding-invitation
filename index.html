@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shaheer &amp; Henna | Wedding Invitation</title>
 <meta property="og:title" content="Muhammed Shaheer weds Fathima Henna">
-<meta property="og:description" content="Wednesday, 27 January 2027 · 11AM - 2PM · Shadhi Mahal Auditorium, Vatakara">
+<meta property="og:description" content="Nikah: Tue 26 Jan 2027, Chaliyar Auditorium, Edavannapara · Wedding: Wed 27 Jan 2027, Shadhi Mahal Auditorium, Vatakara">
 <meta property="og:type" content="website">
 <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=EB+Garamond:wght@400;500&family=Lora:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -55,6 +55,16 @@
   .date .num { font-family: 'Cinzel', serif; font-size: 46px; font-weight: 600; line-height: 1; color: var(--dk); }
   .month { font-size: 15px; }
 
+  .tag.fade + .caps { }
+  .date.hl { margin: 16px 0 4px; }
+  .hl .side { border-color: var(--gold); font-weight: 600; color: var(--dk); }
+  .hl .mid { position: relative; padding: 14px 26px 12px; }
+  .hl .mid::before { content: ""; position: absolute; inset: 0; z-index: -1; border: 1.5px solid var(--gold); border-radius: 70px 70px 10px 10px;
+                     background: linear-gradient(180deg, rgba(185,154,85,.22), rgba(185,154,85,.06)); box-shadow: 0 0 22px rgba(185,154,85,.35); }
+  .hl .num { font-size: 88px; line-height: .95; margin: 2px 0; color: var(--dk); }
+  .hl .month { font-size: 16px; letter-spacing: 4px; }
+  a.btn.solid { background: var(--acc); color: #fff; }
+  a.btn.solid:hover, a.btn.solid:focus-visible { background: var(--dk); }
   .orn { position: relative; height: 1px; background: var(--gold); width: 0; margin: 24px auto; animation: grow 1.6s ease forwards; animation-delay: var(--d, 0s); }
   .orn::after { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; background: var(--cream); border: 1px solid var(--gold);
                 transform: translate(-50%,-50%) rotate(45deg); opacity: 0; animation: fi 1s ease forwards; animation-delay: calc(var(--d, 0s) + 1.2s); }
@@ -144,23 +154,33 @@
   <p class="small fade" style="--d:3s">D/o. Mr. Hashim Elamaram &amp; Mrs. Nujooba E.N.<br>Valappil House, Elamaram, Vazhakkad, Malappuram</p>
 
   <p class="invite fade" style="--d:3.3s; margin-top:22px">Invite you to celebrate their</p>
-  <p class="tag fade" style="--d:3.4s">Wedding Ceremony</p>
 
-  <div class="date fade caps" style="--d:3.6s">
+  <!-- nikah ceremony -->
+  <p class="tag fade" style="--d:3.4s">Nikah Ceremony</p>
+  <p class="caps fade" style="--d:3.6s; font-size:17px; margin-top:8px; color:var(--dk)">TUESDAY &middot; 26 JANUARY 2027</p>
+  <p class="caps fade" style="--d:3.7s; font-size:13px; margin-top:2px">11.00 AM - 2.00 PM</p>
+  <p class="caps fade" style="--d:3.8s; font-size:16px; margin-top:10px; color:var(--dk)">Chaliyar Auditorium</p>
+  <p class="caps fade" style="--d:3.9s; font-size:12px">Koolimad Road, Edavannapara</p>
+  <a class="btn fade" style="--d:4s" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Chaliyar+Auditorium+Koolimad+Road+Edavannapara">VIEW LOCATION</a>
+
+  <div class="orn" style="--d:4.2s"></div>
+
+  <!-- wedding ceremony: the main day, highlighted -->
+  <p class="tag fade" style="--d:4.5s">Wedding Ceremony</p>
+  <div class="date hl fade caps" style="--d:4.7s">
     <div class="side">WEDNESDAY</div>
-    <div><div class="month">JANUARY</div><div class="num">27</div><div class="month">2027</div></div>
+    <div class="mid"><div class="month">JANUARY</div><div class="num">27</div><div class="month">2027</div></div>
     <div class="side">11.00 AM - 2.00 PM</div>
   </div>
-
-  <p class="caps fade" style="--d:3.8s; margin-top:18px; font-size:12px">Venue:</p>
-  <p class="caps fade" style="--d:3.9s; font-size:17px">Shadhi Mahal Auditorium</p>
-  <p class="caps fade" style="--d:4s; font-size:12px">Vatakara</p>
-  <a class="btn fade" style="--d:4.2s" target="_blank" rel="noopener" href="https://maps.app.goo.gl/wgkHHWh8Xek9K9Fg8">VIEW LOCATION</a>
+  <p class="caps fade" style="--d:4.9s; margin-top:18px; font-size:12px">Venue:</p>
+  <p class="caps fade" style="--d:5s; font-size:18px; color:var(--dk)">Shadhi Mahal Auditorium</p>
+  <p class="caps fade" style="--d:5.1s; font-size:12px">Vatakara</p>
+  <a class="btn fade solid" style="--d:5.3s" target="_blank" rel="noopener" href="https://maps.app.goo.gl/wgkHHWh8Xek9K9Fg8">VIEW LOCATION</a>
 
   <div id="cdwrap">
-    <div class="orn" style="--d:4.5s"></div>
-    <p class="script fade" style="--d:4.7s; font-size:32px">Counting down to the big day</p>
-    <div class="count fade" id="cd" style="--d:4.9s">
+    <div class="orn" style="--d:5.6s"></div>
+    <p class="script fade" style="--d:5.8s; font-size:32px">Counting down to the wedding day</p>
+    <div class="count fade" id="cd" style="--d:6s">
       <div class="box"><b id="d">00</b><span>Days</span></div>
       <div class="box"><b id="h">00</b><span>Hours</span></div>
       <div class="box"><b id="m">00</b><span>Mins</span></div>
@@ -168,11 +188,11 @@
     </div>
   </div>
 
-  <div class="orn" style="--d:5.2s"></div>
-  <p class="small fade" style="--d:5.4s">With love and joy,<br>we look forward to sharing this happiness<br>with our family and friends</p>
+  <div class="orn" style="--d:6.3s"></div>
+  <p class="small fade" style="--d:6.5s">With love and joy,<br>we look forward to sharing this happiness<br>with our family and friends</p>
 </div>
 
-<button id="music" class="muted show" aria-label="Music on or off">
+<button id="music" class="muted" aria-label="Music on or off">
   <svg viewBox="0 0 24 24" aria-hidden="true">
     <path d="M4 9v6h4l5 4V5L8 9H4z"/>
     <g class="on"><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></g>
@@ -231,7 +251,7 @@
     card.appendChild(p);
   }
 
-  /* background music: music.mp3 sits next to this page; it starts on the first tap */
+  /* background music: music.mp3 sits next to this page; it starts when Open is tapped */
   const bgm = new Audio("music.mp3");
   bgm.loop = true; bgm.volume = 0.6; bgm.preload = "auto";
   const mbtn = document.getElementById("music");
@@ -245,11 +265,10 @@
     } else { wantPlay = false; bgm.pause(); mbtn.classList.remove("playing"); mbtn.classList.add("muted"); }
   }
   function unlock(e) { if (userMuted || (e.target.closest && e.target.closest("#music"))) return; setMusic(true); }
-  unlockEvents.forEach(ev => document.addEventListener(ev, unlock));
   mbtn.onclick = () => { userMuted = wantPlay; setMusic(!wantPlay); };
-  bgm.addEventListener("error", () => mbtn.classList.remove("show"));
+  let noFile = false;
+  bgm.addEventListener("error", () => { noFile = true; mbtn.classList.remove("show"); });
   document.addEventListener("visibilitychange", () => { if (document.hidden) bgm.pause(); else if (wantPlay) bgm.play().catch(() => {}); });
-  setMusic(true);
 
   /* opening page */
   const gate = document.getElementById("gate"), COL = ["#7fa38a", "#b99a55", "#e9e3cc"];
@@ -274,7 +293,8 @@
       setTimeout(() => b.remove(), 1500);
     }
     gate.classList.add("open");
-    if (!userMuted && !wantPlay) setMusic(true);
+    if (!noFile) mbtn.classList.add("show");
+    setMusic(true);   // starts here, from the tap on Open
     setTimeout(() => { gate.classList.add("gone"); document.body.classList.remove("locked"); window.scrollTo(0, 0); }, 900);
   };
 </script>
